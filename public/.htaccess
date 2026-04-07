@@ -1,0 +1,17 @@
+# Redirect WWW to Non-WWW
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^www\.mincomcivils\.com [NC]
+    RewriteRule ^(.*)$ https://mincomcivils.com/$1 [L,R=301]
+</IfModule>
+
+# Handle React Router / Single Page App Routing
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule . /index.html [L]
+</IfModule>
